@@ -5,16 +5,22 @@
 
 """Simple test script for 3.52" 340x180 Quad-Color eInk."""
 
+import sys
 import time
 
 import board
 import busio
 import displayio
+import supervisor
 from fourwire import FourWire
 
 import adafruit_jd79667
 
-displayio.release_displays()
+# Release any display and its resources kept from an earlier run.
+if sys.implementation.version[0] < 11:
+    displayio.release_displays()
+elif supervisor.runtime.display:
+    supervisor.runtime.display.deinit()
 
 spi = busio.SPI(board.EPD_SCK, board.EPD_MOSI)  # Uses SCK and MOSI
 epd_cs = board.EPD_CS
